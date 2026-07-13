@@ -14,6 +14,7 @@ const uploading = ref(false)
 const showEditModal = ref(false)
 const fileInput     = ref(null)
 const uploadError   = ref('')
+const apiBaseUrl    = import.meta.env.VITE_API_URL || ''
 
 const form = ref({ shipping_company:'', international_agent:'', bl_number:'', dam_number:'', status:'', notes:'' })
 
@@ -177,7 +178,7 @@ onMounted(fetchOp)
                   </div>
                 </div>
                 <div class="flex gap-1 shrink-0">
-                  <a :href="`${import.meta.env.VITE_API_URL}/storage/${doc.url?.split('/storage/')[1] || ''}`" target="_blank"
+                  <a :href="`${apiBaseUrl}/storage/${doc.url?.split('/storage/')[1] || ''}`" target="_blank"
                     class="p-1.5 rounded-lg hover:bg-blue-100 text-slate-400 hover:text-blue-600 transition-colors">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
                   </a>
