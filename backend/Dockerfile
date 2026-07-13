@@ -81,6 +81,8 @@ COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 # Configuración de PHP optimizada para producción
 COPY docker/php.ini /usr/local/etc/php/conf.d/app.ini
 
+RUN find /usr/local/etc -name "*.conf" -o -name "*.ini"
+
 # Permisos de Laravel
 RUN chown -R www-data:www-data /var/www \
     && chmod -R 755 /var/www/storage \
