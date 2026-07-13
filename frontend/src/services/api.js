@@ -1,7 +1,13 @@
 import axios from 'axios'
 
+// En producción: VITE_API_URL = "https://alm-crm.onrender.com" → baseURL = "https://alm-crm.onrender.com/api"
+// En local:      VITE_API_URL no definida → baseURL = "/api" (el proxy de Vite lo redirige)
+const baseURL = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api`
+  : '/api'
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
