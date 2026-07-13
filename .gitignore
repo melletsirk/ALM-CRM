@@ -49,3 +49,7 @@ frontend/.env.*
 # ── Tests y temporales ────────────────────────────────────────────
 tests/*.log
 /tmp/alm_test_*
+
+# ── Neon CLI ──────────────────────────────────────────────────────
+# Archivo de contexto local del CLI de Neon (neonctl link/init)
+.neon
