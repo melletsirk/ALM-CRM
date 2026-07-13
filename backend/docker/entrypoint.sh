@@ -35,5 +35,9 @@ php artisan view:cache
 echo "==> Running migrations..."
 php artisan migrate --force
 
+# Corre seeders (usa firstOrCreate, seguro en redeploys)
+echo "==> Running seeders..."
+php artisan db:seed --force
+
 echo "==> Starting Nginx + PHP-FPM via supervisord..."
 exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf
